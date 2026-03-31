@@ -1,0 +1,23 @@
+﻿  Pong game.cpp
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\SFML-3.0.0-windows-vc17-64-bit\SFML-3.0.0\include\SFML\System\Exception.hpp(41,47): warning C4275: non dll-interface class 'std::runtime_error' used as base for dll-interface class 'sf::Exception'
+  (compiling source file 'Pong%20game.cpp')
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.50.35717\include\stdexcept(100,30):
+      see declaration of 'std::runtime_error'
+      C:\Users\user\Desktop\Yusifin qovluqu\Coding\SFML-3.0.0-windows-vc17-64-bit\SFML-3.0.0\include\SFML\System\Exception.hpp(41,23):
+      see declaration of 'sf::Exception'
+  
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(92,23): warning C4244: 'initializing': conversion from 'T' to 'float', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(92,23): warning C4244:         with
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(92,23): warning C4244:         [
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(92,23): warning C4244:             T=int
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(92,23): warning C4244:         ]
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(93,23): warning C4244: 'initializing': conversion from 'T' to 'float', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(93,23): warning C4244:         with
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(93,23): warning C4244:         [
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(93,23): warning C4244:             T=int
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(93,23): warning C4244:         ]
+  Generating code
+  Previous IPDB was built with incompatible compiler, fall back to full compilation.
+  All 243 functions were compiled because no usable IPDB/IOBJ from previous compilation was found.
+  Finished generating code
+  Pong game.vcxproj -> C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\x64\Release\Pong game.exe

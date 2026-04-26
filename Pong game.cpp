@@ -59,6 +59,16 @@ int main() {
     bool win = false;
     bool start = false;
     bool m_working = false;
+    bool fire_running = false;
+    bool freeze_running = false;
+    bool block_running = false;
+    bool betweentime = true;
+    bool firecontinuingtime = false;
+    bool blockcontinuing1time = false;
+    bool freezecontinuing1time = false;
+    bool blockcontinuing2time = false;
+    bool freezecontinuing2time = false;
+    bool finishing = false;
 
     float df = 0;
     float aim = 0;
@@ -69,19 +79,24 @@ int main() {
     sf::RenderWindow window(sf::VideoMode({ 900, 600 }), "Pong-Game", sf::State::Windowed, settings);
 
     sf::Clock clock;
+    sf::Clock magicTimer;
+    sf::Clock contionustimer;
+    sf::Clock contionusmagictimer;
 
-    // scores
+    // Win and score texts
     sf::Font font("C:/Windows/Fonts/arial.ttf");
 
     sf::Text scoretext1(font);
     sf::Text scoretext2(font);
-    sf::Text winnerleft(font, "  Player 1 won!\nCongralutaions!");
-    sf::Text winnerright(font, "  Player 2 won!.\nCongralutaions!");
-    sf::Text winner1(font, "      You won!\nCongralutaions!");
-    sf::Text winnerai(font, "Computer won!\n     You lost!");
+    sf::Text winnerleft(font, "  Player 1 won!\nCongralutaions!\nDo you want to play again?");
+    sf::Text winnerright(font, "  Player 2 won!.\nCongralutaions!\nDo you want to play again?");
+    sf::Text winner1(font, "      You won!\nCongralutaions!\nDo you want to play again?");
+    sf::Text winnerai(font, "Computer won!\n     You lost!\nDo you want to play again?");
     sf::Text welcome(font, "Welcome to the advanced Pong - Game!\n\n    Please choose the game mode.");
     sf::Text vscomputer(font, "VS Computer");
     sf::Text players2(font, "2 Players");
+    sf::Text notaccepting(font, "No, thanks.");
+    sf::Text thanking(font, "Thanks for playing!");
 
     // scores
     scoretext1.setString(text1);
@@ -96,10 +111,10 @@ int main() {
     scoretext2.setPosition({ 650.f, 280.f });
 
     // winner's texts
-    winnerleft.setOutlineThickness(20.f);
-    winnerright.setOutlineThickness(30.f);
-    winner1.setOutlineThickness(30.f);
-    winnerai.setOutlineThickness(30.f);
+    winnerleft.setOutlineThickness(10.f);
+    winnerright.setOutlineThickness(15.f);
+    winner1.setOutlineThickness(15.f);
+    winnerai.setOutlineThickness(15.f);
     winnerleft.setOutlineColor(sf::Color::Black);
     winnerright.setOutlineColor(sf::Color::Black);
     winner1.setOutlineColor(sf::Color::Black);
@@ -109,24 +124,30 @@ int main() {
     winner1.setFillColor(sf::Color::Cyan);
     winnerai.setFillColor(sf::Color::Red);
 
-    winnerleft.setCharacterSize(120);
-    winnerleft.setPosition({ 30.f, 200.f });
+    winnerleft.setCharacterSize(40);
+    winnerleft.setPosition({ 200.f, 100.f });
 
-    winnerright.setCharacterSize(120);
-    winnerright.setPosition({ 30.f, 180.f });
+    winnerright.setCharacterSize(40);
+    winnerright.setPosition({ 200.f, 90.f });
 
-    winner1.setCharacterSize(120);
-    winner1.setPosition({ 40.f, 180.f });
+    winner1.setCharacterSize(40);
+    winner1.setPosition({ 200.f, 90.f });
 
-    winnerai.setCharacterSize(120);
-    winnerai.setPosition({ 60.f, 180.f });
+    winnerai.setCharacterSize(40);
+    winnerai.setPosition({ 200.f, 90.f });
 
-    // Welcome text
+    // Welcome and ending text
     welcome.setOutlineThickness(7.5f);
     welcome.setOutlineColor(sf::Color::Black);
     welcome.setFillColor(sf::Color::Yellow);
     welcome.setCharacterSize(50);
     welcome.setPosition({ 0.f, 30.f });
+
+    thanking.setOutlineThickness(7.5f);
+    thanking.setOutlineColor(sf::Color::Black);
+    thanking.setFillColor(sf::Color::Yellow);
+    thanking.setCharacterSize(100);
+    thanking.setPosition({ 50.f, 60.f });
 
     // Button texts
     vscomputer.setOutlineThickness(2.f);
@@ -137,18 +158,27 @@ int main() {
     players2.setOutlineColor(sf::Color::Black);
     players2.setCharacterSize(40.f);
     players2.setPosition({ 590.f, 410.f });
+    notaccepting.setOutlineThickness(1.3f);
+    notaccepting.setOutlineColor(sf::Color::Black);
+    notaccepting.setCharacterSize(26.f);
+    notaccepting.setPosition({ 668.f, 407.f });
 
     // Start menu buttons
     sf::RectangleShape button1({ 300.f, 75.f });
     sf::RectangleShape button2({ 300.f, 75.f });
+    sf::RectangleShape button3({ 200.f, 50.f });
     button1.setPosition({75.f, 400.f});
     button2.setPosition({ 525.f, 400.f });
+    button3.setPosition({ 625.f, 400.f });
     button1.setOutlineThickness(10.f);
     button2.setOutlineThickness(10.f);
+    button3.setOutlineThickness(7.f);
     button1.setOutlineColor(sf::Color::Black);
     button2.setOutlineColor(sf::Color::Black);
+    button3.setOutlineColor(sf::Color::Black);
     button1.setFillColor(sf::Color::Blue);
     button2.setFillColor(sf::Color::Blue);
+    button3.setFillColor(sf::Color::Blue);
 
     // Left racket  
     float size_x = 30.f;
@@ -158,13 +188,13 @@ int main() {
     sf::RectangleShape sq({ size_x, size_y });
     sq.setOutlineThickness(5.f);
     sq.setOutlineColor(sf::Color::Black);
-    sq.setPosition({ 0.f, 400.f });
+    sq.setPosition({ 0.f, 250.f });
 
     // Right racket
     sf::RectangleShape sq2({ size_x, size_y });
     sq2.setOutlineThickness(5.f);
     sq2.setOutlineColor(sf::Color::Black);
-    sq2.setPosition({ 870.f, 400.f });
+    sq2.setPosition({ 870.f, 250.f });
 
     // Ball
     float size = 20.f;
@@ -194,15 +224,28 @@ int main() {
     point.setPosition({ 450.f, 300.f });
 
     // Magics shapes
-    sf::RectangleShape fire({ 20.f, 20.f });
-    sf::RectangleShape freeze({ 20.f, 20.f });
-    sf::CircleShape block({ 10.f });
+    sf::RectangleShape fire({ 40.f, 40.f });
+    sf::RectangleShape freeze({ 40.f, 40.f });
+    sf::CircleShape block({ 20.f });
     sf::RectangleShape lnm({ 3.f, 600.f });
-    fire.setFillColor(sf::Color::Red);
+    fire.setFillColor(sf::Color(255, 165, 0));
     freeze.setFillColor(sf::Color::Cyan);
     block.setFillColor(sf::Color(127, 127, 127));
     lnm.setFillColor(sf::Color(127, 127, 127));
-    lnm.setPosition({ 30.f, 0.f });
+    fire.setOutlineThickness({ 1.f });
+    fire.setOutlineColor(sf::Color::Black);
+    freeze.setOutlineThickness({ 1.f });
+    freeze.setOutlineColor(sf::Color::Black);
+    block.setOutlineThickness({ 1.f });
+    block.setOutlineColor(sf::Color::Black);
+
+    // Blocks
+    sf::RectangleShape blockwall1({ 10.f, 600.f });
+    sf::RectangleShape blockwall2({ 10.f, 600.f });
+    blockwall1.setFillColor(sf::Color(127, 127, 127));
+    blockwall2.setFillColor(sf::Color(127, 127, 127));
+    blockwall1.setPosition({ 0.f, 0.f });
+    blockwall2.setPosition({ 890.f, 0.f });
 
 
 
@@ -221,6 +264,7 @@ int main() {
 
         sf::Time dt = clock.restart();
         float deltaTime = dt.asSeconds();
+        float seconds = clock.getElapsedTime().asSeconds();
 
         float mouse_x = sf::Mouse::getPosition(window).x;
         float mouse_y = sf::Mouse::getPosition(window).y;
@@ -237,7 +281,7 @@ int main() {
 
         std::mt19937 gen(rdn());
 
-        std::uniform_int_distribution<> distribn(35.f, 880.f);
+        std::uniform_int_distribution<> distribn(70.f, 840.f);
         std::uniform_int_distribution<> distribn2(0.f, 580.f);
 
         float random_x = distribn(gen);
@@ -247,7 +291,7 @@ int main() {
         
 
         // Start menu
-        if (not start) {
+        if (not start or win) {
             if (button1.getGlobalBounds().contains(mouse_position)) {
                 button1.setFillColor(sf::Color::White);
                 vscomputer.setFillColor(sf::Color::Blue);
@@ -257,6 +301,14 @@ int main() {
                     vscomputer.setFillColor(sf::Color::White);
 
                     start = true;
+                    win = false;
+                    score1 = 0;
+                    score2 = 0;
+
+                    velocity_x = -0.45f;
+                    velocity_y = 0.f;
+
+                    ball.setPosition({ 450.f, 300.f });
                 }
             }
             else {
@@ -273,23 +325,49 @@ int main() {
                     players2.setFillColor(sf::Color::White);
 
                     start = true;
+                    win = false;
                     player2 = true;
+                    finishing = false;
+
+                    score1 = 0;
+                    score2 = 0;
+
+                    velocity_x = -0.45f;
+                    velocity_y = 0.f;
                 }
             }
             else {
                 button2.setFillColor(sf::Color::Blue);
                 players2.setFillColor(sf::Color::White);
             }
+
+            if (button3.getGlobalBounds().contains(mouse_position) and not button2.getGlobalBounds().contains(mouse_position)) {
+                button3.setFillColor(sf::Color::White);
+                notaccepting.setFillColor(sf::Color::Blue);
+
+                if (ms.on_press) {
+                    button3.setFillColor(sf::Color::Yellow);
+                    notaccepting.setFillColor(sf::Color::White);
+
+                    finishing = true;
+                    start = false;
+                    win = false;
+                }
+            }
+            else {
+                button3.setFillColor(sf::Color::Blue);
+                notaccepting.setFillColor(sf::Color::White);
+            }
         }
         
         // 1. Left racket moving
         velo = 0.f; // Fix: Reset velocity to 0 when no keys are pressed
 
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S) and (sq.getPosition().y + size_y) < window_y and not win) {
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S) and (sq.getPosition().y + size_y) < window_y and not win and not freezecontinuing1time) {
             velo = 0.65f;
             sq.move({ 0.f, velo });
         }
-        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) and sq.getPosition().y > 0 and not win) {
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W) and sq.getPosition().y > 0 and not win and not freezecontinuing1time) {
             velo = -0.65f;
             sq.move({ 0.f, velo });
         }
@@ -303,6 +381,14 @@ int main() {
 
             velocity_x = -velocity_x;
             velocity_y = velocity_y + velo*0.5f;
+
+            if (firecontinuingtime) {
+                firecontinuingtime = false;
+
+                ball.setFillColor(sf::Color::Cyan);
+                velocity_x /= 1.5f;
+                velocity_y /= 1.5f;
+            }
         }
 
         //  Wall collisions
@@ -311,37 +397,52 @@ int main() {
             velocity_y = -velocity_y;
         }
         if (ball.getPosition().x <= 0.f and not win) {
-            score2++;
+            if (blockcontinuing1time) {
+                velocity_x = std::abs(velocity_x); // Force move right
+            }
+            else {
+                score2++;
+                ball.setPosition({ 450.f, 300.f });
+                velocity_y = 0;
+            }
+            if (firecontinuingtime) {
+                firecontinuingtime = false;
 
-            ball.setPosition({ 450.f, 300.f });
-
-            velocity_y = 0;
+                ball.setFillColor(sf::Color::Cyan);
+            }
         }
+
+        // Right side collision
         if ((ball.getPosition().x + (size * 2.f)) >= window_x and not win) {
-            score1++;
+            if (blockcontinuing2time) {
+                velocity_x = -std::abs(velocity_x); // Force move left
+            }
+            else {
+                score1++;
+                ball.setPosition({ 450.f, 300.f });
+                velocity_y = 0;
+            }
+            if (firecontinuingtime) {
+                firecontinuingtime = false;
 
-            ball.setPosition({ 450.f, 300.f });
-
-            velocity_y = 0;
+                ball.setFillColor(sf::Color::Cyan);
+            }
         }
 
         // 2. Right racket moving
         velo2 = 0.f; // Fix: Reset velocity to 0 when no keys are pressed
 
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down) and (sq2.getPosition().y + size_y) < window_y and player2 and not win) {
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Down) and (sq2.getPosition().y + size_y) < window_y and player2 and not win and not freezecontinuing2time) {
             velo2 = 0.65f;
             sq2.move({ 0.f, velo2 });
         }
-        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up) and sq2.getPosition().y > 0 and not win) {
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Up) and sq2.getPosition().y > 0 and not win and not freezecontinuing2time) {
             velo2 = -0.65f;
             sq2.move({ 0.f, velo2 });
         }
 
         // AI racket
-        if (not player2 and velocity_x > 0.f and not win) {
-            df = (window.getSize().x - ball.getPosition().y - size) / velocity_x;
-
-            aim = velocity_y * df;
+        if (not player2 and velocity_x > 0.f and not win and not freezecontinuing2time) {
 
             if (sq2.getPosition().y >= 0.f and sq2.getPosition().y + size_y/2 > ball.getPosition().y + size) {
                 
@@ -364,25 +465,155 @@ int main() {
 
             velocity_x = -velocity_x;
             velocity_y = velocity_y + velo2 * 0.5f;
+
+            if (firecontinuingtime) {
+                firecontinuingtime = false;
+
+                ball.setFillColor(sf::Color::Cyan);
+                velocity_x /= 1.5f;
+                velocity_y /= 1.5f;
+            }
         }
 
         if (score1 >= 10 or score2 >= 10) {
             win = true;
             velocity_x = 0.f;
             velocity_y = 0.f;
+
+            button1.setSize({ 200.f, 50.f });
+            button2.setSize({ 200.f, 50.f });
+            button1.setPosition({ 75.f, 400.f });
+            button2.setPosition({ 350.f, 400.f });
+            button1.setOutlineThickness(7.f);
+            button2.setOutlineThickness(7.f);
+
+            vscomputer.setCharacterSize(26.f);
+            vscomputer.setPosition({ 97.f, 407.f });
+            players2.setCharacterSize(26.f);
+            players2.setPosition({ 393.f, 407.f });
+            vscomputer.setOutlineThickness(1.3f);
+            players2.setOutlineThickness(1.3f);
         }
 
         // Magics appering
-        /*if (start) {
+        if (not betweentime) {
+            contionustimer.restart();
+
+            betweentime = true;
+        }
+
+        if (start and contionustimer.getElapsedTime().asSeconds() > 10.f and not blockcontinuing1time and not freezecontinuing2time and not firecontinuingtime and not blockcontinuing2time and not freezecontinuing1time) {
             switch (magics()) {
             case 1:
                 if (not m_working) {
                     fire.setPosition({ random_x, random_y });
+                    magicTimer.restart(); // Start counting 10 seconds NOW
+                    fire_running = true;
                 }
-
                 m_working = true;
+                break;
+
+            case 2:
+                if (not m_working) {
+                    block.setPosition({ random_x, random_y });
+                    magicTimer.restart(); // Start counting 10 seconds NOW
+                    block_running = true;
+                }
+                m_working = true;
+                break;
+
+            case 3:
+                if (not m_working) {
+                    freeze.setPosition({ random_x, random_y });
+                    magicTimer.restart(); // Start counting 10 seconds NOW
+                    freeze_running = true;
+                }
+                m_working = true;
+                break; // Added your missing break here!
             }
-        }*/
+        }
+
+        // Ending magics' effects
+        if (contionusmagictimer.getElapsedTime().asSeconds() > 2.f ) {
+            firecontinuingtime = false;    // Effect ends
+            freezecontinuing1time = false; // Freeze ends
+            freezecontinuing2time = false; // Freeze ends
+
+            ball.setFillColor(sf::Color::Cyan);
+            sq.setFillColor(sf::Color::White);
+            sq2.setFillColor(sf::Color::White);
+        }
+        if (contionusmagictimer.getElapsedTime().asSeconds() > 5.f) {
+            blockcontinuing1time = false;
+            blockcontinuing2time = false;
+        }
+
+        // Ball and Magic collision
+        if (m_working and not blockcontinuing1time and not freezecontinuing1time and not firecontinuingtime and not blockcontinuing2time and not freezecontinuing2time) {
+
+            // 1. Check FIRE collision
+            if (fire_running and ball.getGlobalBounds().findIntersection(fire.getGlobalBounds())) {
+
+                contionusmagictimer.restart();
+
+                ball.setFillColor(sf::Color::Red);
+
+                // --- PUT YOUR FIRE EFFECT HERE ---
+                velocity_x *= 1.5f;
+                velocity_y *= 1.5f;// Example: Speed up the ball
+
+                // Reset the magic system so it disappears
+                m_working = false;
+                fire_running = false;
+                betweentime = false;
+                firecontinuingtime = true;
+            }
+
+            
+
+            // 2. Check BLOCK collision
+            else if (block_running and ball.getGlobalBounds().findIntersection(block.getGlobalBounds())) {
+
+                contionusmagictimer.restart();
+
+                // Reset the magic system
+                m_working = false;
+                block_running = false;
+                betweentime = false;
+                
+                if (velocity_x > 0.f) {
+                    blockcontinuing1time = true;
+                }
+                else {
+                    blockcontinuing2time = true;
+                }
+            }
+
+            // 3. Check FREEZE collision
+            else if (freeze_running and ball.getGlobalBounds().findIntersection(freeze.getGlobalBounds())) {
+                
+                contionusmagictimer.restart();
+
+                // Reset the magic system
+                m_working = false;
+                freeze_running = false;
+                betweentime = false;
+                
+                if (velocity_x > 0.f) {
+                    freezecontinuing2time = true;
+
+                    sq2.setFillColor(sf::Color::Cyan);
+                }
+                else {
+                    freezecontinuing1time = true;
+
+                    sq.setFillColor(sf::Color::Cyan);
+                }
+            }
+        }
+
+        
+        
         
 
         ball.move({ velocity_x, velocity_y });
@@ -408,11 +639,32 @@ int main() {
             window.draw(sq2);
             window.draw(ball);
 
-            if (m_working) {
-                window.draw(fire);
+            if (m_working and not win and not finishing) {
+                // Check if the timer has NOT passed 10 seconds yet
+                if (magicTimer.getElapsedTime().asSeconds() < 10.f) {
+                    if (fire_running)   window.draw(fire);
+                    if (block_running)  window.draw(block);
+                    if (freeze_running) window.draw(freeze);
+                }
+                else {
+                    // Time is up! Reset everything
+                    m_working = false;
+                    fire_running = false;
+                    block_running = false;
+                    freeze_running = false;
+                    betweentime = false;
+                }
+                
+            }
+
+            if (blockcontinuing1time) {
+                window.draw(blockwall1);
+            }
+            else if (blockcontinuing2time) {
+                window.draw(blockwall2);
             }
         }
-        else {
+        else if (not start and not win and not finishing) {
             window.draw(welcome);
             window.draw(button1);
             window.draw(button2);
@@ -420,7 +672,11 @@ int main() {
             window.draw(players2);
         }
 
-        if (win) {
+        else if (not start and finishing) {
+            window.draw(thanking);
+        }
+
+        if (win and not finishing) {
             if (player2) {
                 if (score1 >= 10) {
                     window.draw(winnerleft);
@@ -438,6 +694,16 @@ int main() {
                     window.draw(winnerai);
                 }
             }
+
+            window.draw(button1);
+            window.draw(button2);
+            window.draw(button3);
+
+            window.draw(vscomputer);
+            window.draw(players2);
+            window.draw(notaccepting);
+
+            
         }
 
         window.display();
@@ -455,13 +721,13 @@ int magics() {
 
     int random_number1 = distrib(gen);
 
-    if ((random_number1 % 20) == 1) {
+    if ((random_number1 % 50) == 1) {
         return 1;
     }
-    else if ((random_number1 % 20) == 2) {
+    else if ((random_number1 % 50) == 2) {
         return 2;
     }
-    else if ((random_number1 % 20) == 3) {
+    else if ((random_number1 % 50) == 3) {
         return 3;
     }
 

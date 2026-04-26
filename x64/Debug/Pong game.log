@@ -6,38 +6,41 @@ C:\Users\user\Desktop\Yusifin qovluqu\Coding\SFML-3.0.0-windows-vc17-64-bit\SFML
       C:\Users\user\Desktop\Yusifin qovluqu\Coding\SFML-3.0.0-windows-vc17-64-bit\SFML-3.0.0\include\SFML\System\Exception.hpp(41,23):
       see declaration of 'sf::Exception'
   
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(134,33): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(138,31): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(225,23): warning C4244: 'initializing': conversion from 'T' to 'float', possible loss of data
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(225,23): warning C4244:         with
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(225,23): warning C4244:         [
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(225,23): warning C4244:             T=int
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(225,23): warning C4244:         ]
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(226,23): warning C4244: 'initializing': conversion from 'T' to 'float', possible loss of data
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(226,23): warning C4244:         with
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(226,23): warning C4244:         [
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(226,23): warning C4244:             T=int
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(226,23): warning C4244:         ]
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(240,56): warning C4244: 'argument': conversion from 'float' to '_Ty', possible loss of data
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(240,56): warning C4244:         with
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(240,56): warning C4244:         [
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(240,56): warning C4244:             _Ty=int
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(240,56): warning C4244:         ]
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(240,50): warning C4244: 'argument': conversion from 'float' to '_Ty', possible loss of data
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(240,50): warning C4244:         with
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(240,50): warning C4244:         [
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(240,50): warning C4244:             _Ty=int
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(240,50): warning C4244:         ]
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(241,56): warning C4244: 'argument': conversion from 'float' to '_Ty', possible loss of data
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(241,56): warning C4244:         with
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(241,56): warning C4244:         [
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(241,56): warning C4244:             _Ty=int
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(241,56): warning C4244:         ]
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(241,51): warning C4244: 'argument': conversion from 'float' to '_Ty', possible loss of data
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(241,51): warning C4244:         with
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(241,51): warning C4244:         [
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(241,51): warning C4244:             _Ty=int
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(241,51): warning C4244:         ]
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(243,24): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(244,24): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(155,33): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(159,31): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(163,35): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(269,23): warning C4244: 'initializing': conversion from 'T' to 'float', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(269,23): warning C4244:         with
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(269,23): warning C4244:         [
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(269,23): warning C4244:             T=int
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(269,23): warning C4244:         ]
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(270,23): warning C4244: 'initializing': conversion from 'T' to 'float', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(270,23): warning C4244:         with
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(270,23): warning C4244:         [
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(270,23): warning C4244:             T=int
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(270,23): warning C4244:         ]
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(284,56): warning C4244: 'argument': conversion from 'float' to '_Ty', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(284,56): warning C4244:         with
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(284,56): warning C4244:         [
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(284,56): warning C4244:             _Ty=int
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(284,56): warning C4244:         ]
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(284,50): warning C4244: 'argument': conversion from 'float' to '_Ty', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(284,50): warning C4244:         with
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(284,50): warning C4244:         [
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(284,50): warning C4244:             _Ty=int
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(284,50): warning C4244:         ]
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(285,56): warning C4244: 'argument': conversion from 'float' to '_Ty', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(285,56): warning C4244:         with
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(285,56): warning C4244:         [
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(285,56): warning C4244:             _Ty=int
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(285,56): warning C4244:         ]
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(285,51): warning C4244: 'argument': conversion from 'float' to '_Ty', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(285,51): warning C4244:         with
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(285,51): warning C4244:         [
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(285,51): warning C4244:             _Ty=int
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(285,51): warning C4244:         ]
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(287,24): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(288,24): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(490,41): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(492,39): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
   Pong game.vcxproj -> C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\x64\Debug\Pong game.exe

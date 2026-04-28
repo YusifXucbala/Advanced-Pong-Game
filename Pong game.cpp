@@ -302,6 +302,7 @@ int main() {
 
                     start = true;
                     win = false;
+                    player2 = false;
                     score1 = 0;
                     score2 = 0;
 

@@ -41,6 +41,6 @@ C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(2
 C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(285,51): warning C4244:         ]
 C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(287,24): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
 C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(288,24): warning C4244: 'initializing': conversion from 'int' to 'float', possible loss of data
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(490,41): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
-C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(492,39): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(491,41): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
+C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\Pong game\Pong game.cpp(493,39): warning C4244: 'argument': conversion from 'float' to 'unsigned int', possible loss of data
   Pong game.vcxproj -> C:\Users\user\Desktop\Yusifin qovluqu\Coding\Pong game\x64\Debug\Pong game.exe

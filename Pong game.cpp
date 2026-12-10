@@ -92,8 +92,8 @@ int main() {
     sf::Text winnerright(font, "  Player 2 won!.\nCongralutaions!\nDo you want to play again?");
     sf::Text winner1(font, "      You won!\nCongralutaions!\nDo you want to play again?");
     sf::Text winnerai(font, "Computer won!\n     You lost!\nDo you want to play again?");
-    sf::Text welcome(font, "Welcome to the advanced Pong - Game!\n\n    Please choose the game mode.");
-    sf::Text vscomputer(font, "VS Computer");
+    sf::Text welcome(font, "Welcome to The Advanced Pong - Game!\n\n    Please choose the game mode.");
+    sf::Text vscomputer(font, "VS Computer\n(Derios)");
     sf::Text players2(font, "2 Players");
     sf::Text notaccepting(font, "No, thanks.");
     sf::Text thanking(font, "Thanks for playing!");
@@ -152,8 +152,8 @@ int main() {
     // Button texts
     vscomputer.setOutlineThickness(2.f);
     vscomputer.setOutlineColor(sf::Color::Black);
-    vscomputer.setCharacterSize(40.f);
-    vscomputer.setPosition({ 110.f, 410.f });
+    vscomputer.setCharacterSize(32.f);
+    vscomputer.setPosition({ 110.f, 400.f });
     players2.setOutlineThickness(2.f);
     players2.setOutlineColor(sf::Color::Black);
     players2.setCharacterSize(40.f);

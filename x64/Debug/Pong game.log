@@ -1,7 +1,7 @@
 ﻿  Pong game.cpp
 C:\Users\user\Desktop\Yusifin qovluqu\Coding\SFML-3.0.0-windows-vc17-64-bit\SFML-3.0.0\include\SFML\System\Exception.hpp(41,47): warning C4275: non dll-interface class 'std::runtime_error' used as base for dll-interface class 'sf::Exception'
   (compiling source file 'Pong%20game.cpp')
-      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.50.35717\include\stdexcept(100,30):
+      C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\stdexcept(100,30):
       see declaration of 'std::runtime_error'
       C:\Users\user\Desktop\Yusifin qovluqu\Coding\SFML-3.0.0-windows-vc17-64-bit\SFML-3.0.0\include\SFML\System\Exception.hpp(41,23):
       see declaration of 'sf::Exception'
